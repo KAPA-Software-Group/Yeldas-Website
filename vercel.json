@@ -5,6 +5,38 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/en",
+      "destination": "/seo/en-home.html"
+    },
+    {
+      "source": "/en/services",
+      "destination": "/seo/en-services.html"
+    },
+    {
+      "source": "/en/about",
+      "destination": "/seo/en-about.html"
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/seo/en-contact.html"
+    },
+    {
+      "source": "/ja",
+      "destination": "/seo/ja-home.html"
+    },
+    {
+      "source": "/ja/services",
+      "destination": "/seo/ja-services.html"
+    },
+    {
+      "source": "/ja/about",
+      "destination": "/seo/ja-about.html"
+    },
+    {
+      "source": "/ja/contact",
+      "destination": "/seo/ja-contact.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
