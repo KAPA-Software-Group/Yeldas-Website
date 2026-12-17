@@ -35,7 +35,7 @@ function DigitColumn({ digit, index, totalDigits, durationMs }) {
 
   return (
     <span className="rolling-counter__digit" aria-hidden="true">
-      <ul
+      <span
         className="rolling-counter__column"
         style={{
           "--counter-delay": `${Math.round(delay)}ms`,
@@ -44,9 +44,9 @@ function DigitColumn({ digit, index, totalDigits, durationMs }) {
         }}
       >
         {frames.map((frame, frameIndex) => (
-          <li key={`${index}-${frameIndex}`}>{frame}</li>
+          <span key={`${index}-${frameIndex}`}>{frame}</span>
         ))}
-      </ul>
+      </span>
     </span>
   );
 }

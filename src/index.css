@@ -156,6 +156,7 @@
 }
 
 .rolling-counter__column {
+  display: block;
   --counter-y: 0px;
   margin: 0;
   padding: 0;
@@ -174,7 +175,7 @@
   transform: translateY(var(--counter-y)) translateZ(0);
 }
 
-.rolling-counter__column li {
+.rolling-counter__column > span {
   width: 0.62em;
   height: var(--counter-digit-height);
   display: grid;
@@ -238,3 +239,7 @@
   0%, 100% { opacity: 0.7; }
   50% { opacity: 0.85; }
 }
+
+/* Progressive content visibility before client animation setup (prototype). */
+html:not([data-client-ready]) .sr { opacity: 1; transform: none; }
+html:not([data-client-ready]) .rolling-counter__column { transform: translateY(var(--counter-y)) translateZ(0); }

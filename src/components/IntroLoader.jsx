@@ -15,7 +15,8 @@ const LOGO_SRC = "/logo.png";
  * unmounts it — ensuring all cleanup runs reliably.
  */
 export default function IntroLoader() {
-  const [show, setShow] = useState(() => !hasSeenIntro());
+  const [show, setShow] = useState(false);
+  useEffect(() => { setShow(!hasSeenIntro()); }, []);
   if (!show) return null;
   return <Intro onDone={() => setShow(false)} />;
 }

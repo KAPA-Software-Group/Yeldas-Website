@@ -10,11 +10,11 @@
  */
 
 const STORAGE_KEY = "anwari_intro_seen";
-const store       = sessionStorage; // ← swap to localStorage to persist across sessions
+// Storage access stays inside guarded functions for SSR and blocked-storage browsers.
 
 export function hasSeenIntro() {
   try {
-    return store.getItem(STORAGE_KEY) === "1";
+    return globalThis.sessionStorage.getItem(STORAGE_KEY) === "1";
   } catch {
     // Storage blocked (private browsing edge-cases) — treat as seen so we never block the site
     return true;
@@ -23,7 +23,7 @@ export function hasSeenIntro() {
 
 export function markIntroSeen() {
   try {
-    store.setItem(STORAGE_KEY, "1");
+    globalThis.sessionStorage.setItem(STORAGE_KEY, "1");
   } catch {
     // Ignore write failures
   }

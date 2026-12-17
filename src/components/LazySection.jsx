@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 
 export default function LazySection({ children, minHeight = 0, rootMargin = "700px 0px" }) {
   const ref = useRef(null);
-  const [shouldRender, setShouldRender] = useState(false);
+  const [shouldRender, setShouldRender] = useState(true);
 
   useEffect(() => {
     const element = ref.current;

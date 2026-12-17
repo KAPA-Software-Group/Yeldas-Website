@@ -1,11 +1,11 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(
+const tree = (
   <StrictMode>
     <BrowserRouter>
       <App />
@@ -13,3 +13,9 @@ createRoot(document.getElementById("root")).render(
     <Analytics />
   </StrictMode>
 );
+
+const root = document.getElementById("root");
+if (root.dataset.prerendered === "true") hydrateRoot(root, tree, {onRecoverableError(error) {(window.__seoHydrationErrors ||= []).push(error.message);}});
+else createRoot(root).render(tree);
+
+requestAnimationFrame(() => {document.documentElement.dataset.clientReady = "true";});

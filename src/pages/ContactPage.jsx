@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Phone, Mail, MapPin, ArrowRight, CheckCircle, Clock } from "lucide-react";
 import LineBreakText from "../components/LineBreakText";
@@ -65,6 +65,8 @@ function HeroSection() {
 }
 
 function ContactForm() {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {setHydrated(true);}, []);
   const { CONTACT_PAGE } = useContent();
   const form = CONTACT_PAGE.form;
   const captchaRef = useRef(null);
@@ -191,6 +193,7 @@ function ContactForm() {
       className="rounded-sm border border-cream-darker bg-white p-8 shadow-sm sm:p-10 lg:p-12"
       aria-label={form.ariaLabel}
     >
+      <fieldset disabled={!hydrated} className="contents">
       <p className="mb-8 font-sans text-sm leading-relaxed text-ink-muted">
         {form.subtext}
       </p>
@@ -332,6 +335,7 @@ function ContactForm() {
           {submitError}
         </p>
       )}
+      </fieldset>
     </form>
   );
 }

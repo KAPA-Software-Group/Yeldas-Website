@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/seo-head.mjs",
+    "build": "vite build && vite build --ssr scripts/seo-server.jsx --outDir .seo-server && node scripts/seo-head.mjs && node scripts/seo-body.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
